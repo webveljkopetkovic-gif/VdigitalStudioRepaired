@@ -496,6 +496,13 @@ export async function runPrerender() {
       'x-default': 'https://vdigital.dev/contact',
     };
 
+    const blogAlternates = {
+      en: 'https://vdigital.dev/blog',
+      sr: 'https://vdigital.dev/sr/blog',
+      ru: 'https://vdigital.dev/ru/blog',
+      'x-default': 'https://vdigital.dev/blog',
+    };
+
     const privacyAlternates = {
       en: 'https://vdigital.dev/privacy',
       sr: 'https://vdigital.dev/sr/privatnost',
@@ -886,6 +893,56 @@ export async function runPrerender() {
           alternates: contactAlternates,
         },
         outFile: path.resolve(distDir, 'ru/kontakty.html'),
+      },
+
+      // 7b. Blog Pages (3)
+      {
+        meta: {
+          url: '/blog',
+          lang: 'en',
+          ogLocale: 'en_US',
+          canonical: 'https://vdigital.dev/blog',
+          title: 'Blog | VDigital',
+          titleHtml: 'Blog | VDigital',
+          description:
+            'Practical tips on websites, video, Meta ads and automation that help small businesses and clinics get more clients.',
+          breadcrumbTitle: 'Blog',
+          pageType: 'blog',
+          alternates: blogAlternates,
+        },
+        outFile: path.resolve(distDir, 'blog.html'),
+      },
+      {
+        meta: {
+          url: '/sr/blog',
+          lang: 'sr',
+          ogLocale: 'sr_RS',
+          canonical: 'https://vdigital.dev/sr/blog',
+          title: 'Blog | VDigital',
+          titleHtml: 'Blog | VDigital',
+          description:
+            'Praktični saveti o sajtovima, videu, Meta reklamama i automatizaciji koji malim firmama i ordinacijama donose više klijenata.',
+          breadcrumbTitle: 'Blog',
+          pageType: 'blog',
+          alternates: blogAlternates,
+        },
+        outFile: path.resolve(distDir, 'sr/blog.html'),
+      },
+      {
+        meta: {
+          url: '/ru/blog',
+          lang: 'ru',
+          ogLocale: 'ru_RU',
+          canonical: 'https://vdigital.dev/ru/blog',
+          title: 'Блог | VDigital',
+          titleHtml: 'Блог | VDigital',
+          description:
+            'Практические советы о сайтах, видео, рекламе в Meta и автоматизации, которые помогают бизнесу получать больше клиентов.',
+          breadcrumbTitle: 'Блог',
+          pageType: 'blog',
+          alternates: blogAlternates,
+        },
+        outFile: path.resolve(distDir, 'ru/blog.html'),
       },
 
       // 8. Privacy Pages (3)

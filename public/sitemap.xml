@@ -208,4 +208,33 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vdigital.dev/privacy" />
     <lastmod>2026-11-03</lastmod>
   </url>
+
+  <!-- Blog -->
+  <url>
+    <loc>https://vdigital.dev/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vdigital.dev/blog" />
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vdigital.dev/sr/blog" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vdigital.dev/ru/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vdigital.dev/blog" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vdigital.dev/sr/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vdigital.dev/blog" />
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vdigital.dev/sr/blog" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vdigital.dev/ru/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vdigital.dev/blog" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vdigital.dev/ru/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vdigital.dev/blog" />
+    <xhtml:link rel="alternate" hreflang="sr" href="https://vdigital.dev/sr/blog" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vdigital.dev/ru/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vdigital.dev/blog" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

@@ -95,7 +95,7 @@ const ToolsMarquee: React.FC = () => (
 
 /** Splits a string into word + char spans so the hero can animate letter by letter.
  *  Words stay unbreakable, so line wrapping behaves exactly like plain text. */
-const SplitChars: React.FC<{ text: string; offset?: number }> = ({ text, offset = 0 }) => {
+export const SplitChars: React.FC<{ text: string; offset?: number }> = ({ text, offset = 0 }) => {
   let n = offset;
   const words = text.split(' ');
   return (

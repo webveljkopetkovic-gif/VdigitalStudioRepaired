@@ -6,6 +6,7 @@ import PricingSection from './components/PricingSection';
 import { ContactSection } from './components/ContactSection';
 import { ContactPage } from './components/ContactPage';
 import { AboutPage } from './components/AboutPage';
+import { BlogPage } from './components/BlogPage';
 import { ServicePage } from './components/ServicePage';
 import { PrivacyPage } from './components/PrivacyPage';
 import { NotFoundPage } from './components/NotFoundPage';
@@ -79,6 +80,14 @@ const LandingPageContent: React.FC<{ locale: SupportedLocale }> = ({ locale }) =
 const AboutPageRoute: React.FC<{ locale: SupportedLocale }> = ({ locale }) => (
   <I18nProvider locale={locale}>
     <AboutPage />
+    <LanguageSuggestionBanner />
+    <CookieConsentBanner />
+  </I18nProvider>
+);
+
+const BlogPageRoute: React.FC<{ locale: SupportedLocale }> = ({ locale }) => (
+  <I18nProvider locale={locale}>
+    <BlogPage />
     <LanguageSuggestionBanner />
     <CookieConsentBanner />
   </I18nProvider>
@@ -207,6 +216,11 @@ export default function App() {
           path="/ru/uslugi/holodnye-zvonki"
           element={<ServicePageRoute locale="ru" slug="cold-calling" />}
         />
+
+        {/* Blog (Holo AI embed) */}
+        <Route path="/blog" element={<BlogPageRoute locale="en" />} />
+        <Route path="/sr/blog" element={<BlogPageRoute locale="sr" />} />
+        <Route path="/ru/blog" element={<BlogPageRoute locale="ru" />} />
 
         {/* Contact */}
         <Route path="/contact" element={<ContactPageRoute locale="en" />} />

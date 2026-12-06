@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 import './motion.css';
+import './blog.css';
 
 const rootElement = document.getElementById('root')!;
 

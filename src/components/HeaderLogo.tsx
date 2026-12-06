@@ -14,15 +14,17 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
     t,
     selectLocale,
     homePath,
+    blogPath,
     getEquivalentPath,
     isContactPage,
     isAboutPage,
     isServicePage,
     isPrivacyPage,
+    isBlogPage,
     isNotFoundPage,
   } = useI18n();
   const navigate = useNavigate();
-  const isSubPage = isContactPage || isAboutPage || isServicePage || isPrivacyPage || isNotFoundPage;
+  const isSubPage = isContactPage || isAboutPage || isServicePage || isPrivacyPage || isBlogPage || isNotFoundPage;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -58,8 +60,22 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
     { id: 'pricing', label: t.navbar.links.pricing },
     { id: 'team', label: t.navbar.links.about },
     { id: 'faq', label: t.navbar.links.faq },
+    { id: 'blog', label: 'Blog', route: blogPath },
     { id: 'contact', label: t.navbar.links.contact },
-  ];
+  ] as { id: string; label: string; route?: string }[];
+
+  const itemHref = (item: { id: string; route?: string }) =>
+    item.route ?? (isSubPage ? `${homePath}#${item.id}` : `#${item.id}`);
+
+  const onItemClick = (e: React.MouseEvent, item: { id: string; route?: string }) => {
+    e.preventDefault();
+    if (item.route) {
+      setMobileMenuOpen(false);
+      navigate(item.route);
+      return;
+    }
+    scrollToSection(item.id);
+  };
 
   const languages: { code: 'en' | 'sr' | 'ru'; label: string; href: string }[] = [
     {
@@ -122,11 +138,8 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={isSubPage ? `${homePath}#${item.id}` : `#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(item.id);
-              }}
+              href={itemHref(item)}
+              onClick={(e) => onItemClick(e, item)}
               className="text-neutral-400 hover:text-white transition-colors cursor-pointer relative py-1 text-[13px] font-normal"
             >
               {item.label}
@@ -203,11 +216,8 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={isSubPage ? `${homePath}#${item.id}` : `#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.id);
-                }}
+                href={itemHref(item)}
+                onClick={(e) => onItemClick(e, item)}
                 className="text-neutral-300 hover:text-white py-1.5 transition-colors"
               >
                 {item.label}

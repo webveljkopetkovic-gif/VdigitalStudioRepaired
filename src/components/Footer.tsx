@@ -29,15 +29,17 @@ export const Footer: React.FC = () => {
     contactPath,
     privacyPath,
     aboutPath,
+    blogPath,
     getEquivalentPath,
     isContactPage,
     isAboutPage,
     isServicePage,
     isPrivacyPage,
+    isBlogPage,
     isNotFoundPage,
   } = useI18n();
   const navigate = useNavigate();
-  const isSubPage = isContactPage || isAboutPage || isServicePage || isPrivacyPage || isNotFoundPage;
+  const isSubPage = isContactPage || isAboutPage || isServicePage || isPrivacyPage || isBlogPage || isNotFoundPage;
 
   const getSectionHref = (sectionId: string) =>
     isSubPage ? `${homePath}#${sectionId}` : `#${sectionId}`;
@@ -57,6 +59,10 @@ export const Footer: React.FC = () => {
     }
     if (sectionId === 'privacy') {
       navigate(privacyPath);
+      return;
+    }
+    if (sectionId === 'blog') {
+      navigate(blogPath);
       return;
     }
     if (isSubPage) {
@@ -178,6 +184,13 @@ export const Footer: React.FC = () => {
                 className="text-neutral-300 hover:text-[color:var(--vd-9ce607)] transition-colors cursor-pointer font-normal text-[13.5px] sm:text-[14px]"
               >
                 {t.navbar.links.about}
+              </a>
+              <a
+                href={blogPath}
+                onClick={(e) => handleNavClick(e, 'blog')}
+                className="text-neutral-300 hover:text-[color:var(--vd-9ce607)] transition-colors cursor-pointer font-normal text-[13.5px] sm:text-[14px]"
+              >
+                Blog
               </a>
               <a
                 href={contactPath}

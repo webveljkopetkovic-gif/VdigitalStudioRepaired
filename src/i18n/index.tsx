@@ -183,6 +183,12 @@ export function getAboutPath(locale: SupportedLocale): string {
   return '/about';
 }
 
+export function getBlogPath(locale: SupportedLocale): string {
+  if (locale === 'sr') return '/sr/blog';
+  if (locale === 'ru') return '/ru/blog';
+  return '/blog';
+}
+
 export function getServicePath(slug: ServiceSlug, locale: SupportedLocale): string {
   if (locale === 'sr') {
     switch (slug) {
@@ -225,6 +231,10 @@ export function getEquivalentPath(pathname: string, targetLocale: SupportedLocal
 
   if (clean === '/about' || clean === '/sr/o-nama' || clean === '/ru/o-nas') {
     return getAboutPath(targetLocale);
+  }
+
+  if (isBlogRoute(clean)) {
+    return getBlogPath(targetLocale);
   }
 
   if (
@@ -292,6 +302,11 @@ export function isAboutRoute(pathname: string): boolean {
   return clean === '/about' || clean === '/sr/o-nama' || clean === '/ru/o-nas';
 }
 
+export function isBlogRoute(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '');
+  return clean === '/blog' || clean === '/sr/blog' || clean === '/ru/blog';
+}
+
 export function isServiceRoute(pathname: string): boolean {
   const clean = pathname.replace(/\/+$/, '');
   return (
@@ -336,12 +351,14 @@ interface I18nContextValue {
   contactPath: string;
   privacyPath: string;
   aboutPath: string;
+  blogPath: string;
   getServicePath: (slug: ServiceSlug) => string;
   getEquivalentPath: (targetLocale: SupportedLocale) => string;
   isContactPage: boolean;
   isPrivacyPage: boolean;
   isAboutPage: boolean;
   isServicePage: boolean;
+  isBlogPage: boolean;
   isNotFoundPage: boolean;
 }
 
@@ -353,12 +370,14 @@ const I18nContext = createContext<I18nContextValue>({
   contactPath: '/contact',
   privacyPath: '/privacy',
   aboutPath: '/about',
+  blogPath: '/blog',
   getServicePath: () => '/services/web-development',
   getEquivalentPath: () => '/',
   isContactPage: false,
   isPrivacyPage: false,
   isAboutPage: false,
   isServicePage: false,
+  isBlogPage: false,
   isNotFoundPage: false,
 });
 
@@ -373,17 +392,20 @@ export const I18nProvider: React.FC<{
   const isPrivacyPage = isPrivacyRoute(location.pathname);
   const isAboutPage = isAboutRoute(location.pathname);
   const isServicePage = isServiceRoute(location.pathname);
+  const isBlogPage = isBlogRoute(location.pathname);
   const isNotFoundPage =
     !isHomeRoute(location.pathname) &&
     !isContactPage &&
     !isPrivacyPage &&
     !isAboutPage &&
-    !isServicePage;
+    !isServicePage &&
+    !isBlogPage;
 
   const homePath = getHomePath(locale);
   const contactPath = getContactPath(locale);
   const privacyPath = getPrivacyPath(locale);
   const aboutPath = getAboutPath(locale);
+  const blogPath = getBlogPath(locale);
 
   const getServicePathForCurrentLocale = (slug: ServiceSlug) =>
     getServicePath(slug, locale);
@@ -407,12 +429,14 @@ export const I18nProvider: React.FC<{
         contactPath,
         privacyPath,
         aboutPath,
+        blogPath,
         getServicePath: getServicePathForCurrentLocale,
         getEquivalentPath: getEquivalentPathForCurrentRoute,
         isContactPage,
         isPrivacyPage,
         isAboutPage,
         isServicePage,
+        isBlogPage,
         isNotFoundPage,
       }}
     >
