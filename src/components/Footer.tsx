@@ -165,6 +165,13 @@ export const Footer: React.FC = () => {
             {/* General Navigation group */}
             <div className="flex flex-col space-y-2 pt-2 border-t border-white/[0.06] w-full max-w-[220px]">
               <a
+                href={getSectionHref('projects')}
+                onClick={(e) => handleNavClick(e, 'projects')}
+                className="text-neutral-300 hover:text-[color:var(--vd-9ce607)] transition-colors cursor-pointer font-normal text-[13.5px] sm:text-[14px]"
+              >
+                {t.navbar.links.projects}
+              </a>
+              <a
                 href={getSectionHref('process')}
                 onClick={(e) => handleNavClick(e, 'process')}
                 className="text-neutral-300 hover:text-[color:var(--vd-9ce607)] transition-colors cursor-pointer font-normal text-[13.5px] sm:text-[14px]"

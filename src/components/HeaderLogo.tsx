@@ -56,6 +56,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
 
   const navItems = [
     { id: 'services', label: t.navbar.links.services },
+    { id: 'projects', label: t.navbar.links.projects },
     { id: 'process', label: t.navbar.links.process },
     { id: 'pricing', label: t.navbar.links.pricing },
     { id: 'team', label: t.navbar.links.about },
@@ -99,7 +100,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
     <header className="w-full max-w-7xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-2 relative z-50 select-none font-geist">
       <div
         id="navbar-backdrop-bar"
-        className="relative w-full flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4"
+        className="relative w-full flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4"
       >
         {/* Left: VDigital Brand Logotype */}
         <div className="flex items-center justify-self-start">
@@ -133,7 +134,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
         <nav
           id="desktop-nav"
           aria-label="Primary navigation"
-          className="hidden md:flex items-center justify-center justify-self-center lg:absolute lg:left-1/2 lg:-translate-x-1/2 gap-6 lg:gap-8 text-[13px] font-geist whitespace-nowrap"
+          className="hidden lg:flex items-center justify-center justify-self-center xl:absolute xl:left-1/2 xl:-translate-x-1/2 gap-5 xl:gap-8 text-[13px] font-geist whitespace-nowrap"
         >
           {navItems.map((item) => (
             <a
@@ -148,7 +149,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
         </nav>
 
         {/* Right: Language Switcher (EN · SR · RU) + CTA Button + Mobile Menu Trigger */}
-        <div className="flex items-center justify-end justify-self-end md:col-start-3 gap-3 sm:gap-5">
+        <div className="flex items-center justify-end justify-self-end lg:col-start-3 gap-3 sm:gap-5">
           {/* Language Switcher */}
           <div
             className="flex items-center gap-1.5 text-[12px] font-geist tracking-tight"
@@ -202,7 +203,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="md:hidden w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white focus:outline-none"
+            className="lg:hidden w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white focus:outline-none"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -211,7 +212,7 @@ export const HeaderLogo: React.FC<HeaderNavbarProps> = ({ onBookCall }) => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-3 rounded-[20px] bg-[color:var(--vd-0c0e12)]/98 border border-white/15 p-5 shadow-2xl backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="lg:hidden mt-3 rounded-[20px] bg-[color:var(--vd-0c0e12)]/98 border border-white/15 p-5 shadow-2xl backdrop-blur-2xl animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex flex-col space-y-3 text-[14px]">
             {navItems.map((item) => (
               <a

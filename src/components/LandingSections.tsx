@@ -327,6 +327,88 @@ export const LandingServices: React.FC = () => {
   );
 };
 
+/* -------------------------------------------------------------- Projects */
+
+const PROJECT_MEDIA: { id: string; image: string; url?: string }[] = [
+  { id: 'dunja-crnogorac', image: '/images/projects/dunja-crnogorac', url: 'https://www.drdunjacrnogorac.com/' },
+  { id: 'tvoj-tim-zdravlja', image: '/images/projects/tvoj-tim-zdravlja' },
+  { id: 'steinfeld-gutachten', image: '/images/projects/steinfeld-gutachten' },
+  { id: 'weitblick-gutachten', image: '/images/projects/weitblick-gutachten' },
+];
+
+export const LandingProjects: React.FC = () => {
+  const { t, contactPath } = useI18n();
+  const navigate = useNavigate();
+  const p = t.projects;
+  return (
+    <section id="projects" className="lp-section lp-section--tint">
+      <div className="lp-wrap">
+        <header className="lp-bentohead">
+          <div>
+            <span className="lp-kicker">{p.label}</span>
+            <h2 className="lp-h2">
+              {p.headingMain} <em>{p.headingItalic}</em>
+            </h2>
+            <p className="lp-lead">{p.lead}</p>
+          </div>
+          <a
+            href={contactPath}
+            className="lp-btn lp-btn--ghost"
+            onClick={(e) => {
+              e.preventDefault();
+              trackBookCallClick('projects');
+              navigate(contactPath);
+            }}
+          >
+            {t.hero.primaryCta}
+            <ArrowRight />
+          </a>
+        </header>
+
+        <div className="lp-projects">
+          {PROJECT_MEDIA.map((media, i) => {
+            const item = p.items[i];
+            if (!item) return null;
+            return (
+              <article key={media.id} className="lp-card lp-project">
+                <div className="lp-project__media">
+                  <img
+                    src={`${media.image}-1600.webp`}
+                    srcSet={`${media.image}-960.webp 960w, ${media.image}-1600.webp 1600w`}
+                    sizes="(min-width: 900px) 560px, 100vw"
+                    width={1600}
+                    height={1000}
+                    loading="lazy"
+                    decoding="async"
+                    alt={item.alt}
+                  />
+                  {item.badge && <span className="lp-project__badge">{item.badge}</span>}
+                </div>
+                <div className="lp-project__body">
+                  <p className="lp-project__meta">{item.category}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <ul className="lp-tags">
+                    {item.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  {media.url && (
+                    <a className="lp-project__link" href={media.url} target="_blank" rel="noopener noreferrer">
+                      {p.visit}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /* -------------------------------------------------------------- Problems */
 
 export const LandingProblems: React.FC = () => {

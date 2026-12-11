@@ -28,6 +28,7 @@ export const en = {
   navbar: {
     links: {
       services: 'Services',
+      projects: 'Projects',
       process: 'Process',
       about: 'About',
       team: 'Team',
@@ -141,6 +142,45 @@ export const en = {
         titleGrey: 'Sales',
         tags: ['Cold calling', 'Lead generation', 'Follow-up', 'Appointment setting'],
         text: 'Our sales specialist reaches out to potential clients on your behalf and turns interest into booked calls, appointments and sales.',
+      },
+    ],
+  },
+  projects: {
+    label: 'Projects',
+    headingMain: 'Projects that speak',
+    headingItalic: 'for us.',
+    lead: 'A few of the websites we designed and built recently, from healthcare in Serbia to building surveyors in Germany.',
+    visit: 'Visit site',
+    items: [
+      {
+        title: 'Dr Dunja Crnogorac',
+        category: 'Doctor & homeopath · Serbia',
+        text: 'A personal website for a doctor and homeopath, with consultation booking through Cal.com, webinar sign-ups and a short inquiry questionnaire.',
+        tags: ['Website', 'Online booking', 'Webinar sign-up', 'Questionnaire'],
+        alt: 'Dr Dunja Crnogorac website on desktop and mobile',
+      },
+      {
+        title: 'Tvoj tim zdravlja',
+        category: 'Nutrition & training · Serbia',
+        text: 'A website for a health team: a personal nutrition, supplement and training plan built from the client\'s lab results, starting with a short questionnaire.',
+        tags: ['Website', 'Questionnaire', 'Mobile app', 'Mobile first'],
+        alt: 'Tvoj tim zdravlja website on desktop and mobile',
+      },
+      {
+        title: 'Steinfeld Gutachten',
+        category: 'Architect & building surveyor · Germany',
+        badge: 'Concept',
+        text: 'A website concept for an architect and building surveyor. A calm, elegant direction with side navigation and a large photo in the hero.',
+        tags: ['Website', 'German market', 'Elegant design'],
+        alt: 'Steinfeld Gutachten website concept on desktop and mobile',
+      },
+      {
+        title: 'Weitblick Gutachten',
+        category: 'Architect & building surveyor · Germany',
+        badge: 'Concept',
+        text: 'A website concept for a building surveyor: a clear, high-contrast layout with the phone number and opening hours right on the first screen.',
+        tags: ['Website', 'German market', 'Click to call'],
+        alt: 'Weitblick Gutachten website concept on desktop and mobile',
       },
     ],
   },

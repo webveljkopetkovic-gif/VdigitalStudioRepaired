@@ -5,6 +5,7 @@ export const sr: Translations = {
   navbar: {
     links: {
       services: 'Usluge',
+      projects: 'Projekti',
       process: 'Proces',
       about: 'O nama',
       team: 'Tim',
@@ -118,6 +119,45 @@ export const sr: Translations = {
         titleGrey: 'prodaja',
         tags: ['Cold calling', 'Lead generation', 'Follow-up', 'Appointment setting'],
         text: 'Naš prodajni stručnjak kontaktira potencijalne klijente u vaše ime i pretvara interesovanje u zakazane pozive, sastanke i prodaju.',
+      },
+    ],
+  },
+  projects: {
+    label: 'Projekti',
+    headingMain: 'Projekti koji govore',
+    headingItalic: 'umesto nas.',
+    lead: 'Nekoliko sajtova koje smo nedavno dizajnirali i napravili, od zdravstva u Srbiji do građevinskih veštaka u Nemačkoj.',
+    visit: 'Pogledajte sajt',
+    items: [
+      {
+        title: 'Dr Dunja Crnogorac',
+        category: 'Doktor i homeopata · Srbija',
+        text: 'Lični sajt za doktora i homeopatu, sa zakazivanjem konsultacija preko Cal.com-a, prijavama za webinar i kratkim upitnikom za upite.',
+        tags: ['Sajt', 'Online zakazivanje', 'Prijave za webinar', 'Upitnik'],
+        alt: 'Sajt dr Dunje Crnogorac na računaru i telefonu',
+      },
+      {
+        title: 'Tvoj tim zdravlja',
+        category: 'Ishrana i trening · Srbija',
+        text: 'Sajt za tim zdravlja: lični plan ishrane, suplementacije i treninga napravljen iz nalaza klijenta, uz kratak upitnik na početku.',
+        tags: ['Sajt', 'Upitnik', 'Mobilna aplikacija', 'Mobile first'],
+        alt: 'Sajt Tvoj tim zdravlja na računaru i telefonu',
+      },
+      {
+        title: 'Steinfeld Gutachten',
+        category: 'Arhitekta i građevinski veštak · Nemačka',
+        badge: 'Koncept',
+        text: 'Koncept sajta za arhitektu i građevinskog veštaka. Smiren, elegantan pravac sa bočnom navigacijom i velikom fotografijom na početku.',
+        tags: ['Sajt', 'Nemačko tržište', 'Elegantan dizajn'],
+        alt: 'Koncept sajta Steinfeld Gutachten na računaru i telefonu',
+      },
+      {
+        title: 'Weitblick Gutachten',
+        category: 'Arhitekta i građevinski veštak · Nemačka',
+        badge: 'Koncept',
+        text: 'Koncept sajta za građevinskog veštaka: jasan, kontrastan raspored sa telefonom i radnim vremenom odmah na prvom ekranu.',
+        tags: ['Sajt', 'Nemačko tržište', 'Poziv jednim klikom'],
+        alt: 'Koncept sajta Weitblick Gutachten na računaru i telefonu',
       },
     ],
   },
